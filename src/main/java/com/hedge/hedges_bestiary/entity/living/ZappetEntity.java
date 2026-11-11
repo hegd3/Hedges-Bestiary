@@ -5,6 +5,7 @@ import com.hedge.hedges_bestiary.blocks.HBBlocks;
 import com.hedge.hedges_bestiary.client.HBSounds;
 import com.hedge.hedges_bestiary.entity.ai.control.FlyingMoveControl;
 import com.hedge.hedges_bestiary.entity.ai.goal.*;
+import com.hedge.hedges_bestiary.entity.ai.navigation.HBFlightNavigator;
 import com.hedge.hedges_bestiary.entity.ai.navigation.HBPathNavigatorGround;
 import com.hedge.hedges_bestiary.entity.ai.targeting.HBHurtByTargetGoal;
 import com.hedge.hedges_bestiary.entity.types.*;
@@ -373,10 +374,8 @@ public class ZappetEntity extends TamableFlyer implements HBGroupMob<ZappetEntit
     public void switchNav(boolean flying) {
         if (flying) {
             this.moveControl = new FlyingMoveControl(this, 45, 20, 1.1f);
-            this.lookControl = new SmoothSwimmingLookControl(this, 30);
-            this.navigation = new FlyingPathNavigation(this, this.level());
+            this.navigation = new HBFlightNavigator(this, this.level());
         } else {
-            this.lookControl = new LookControl(this);
             this.moveControl = new MoveControl(this);
             this.navigation = new HBPathNavigatorGround(this, this.level());
         }

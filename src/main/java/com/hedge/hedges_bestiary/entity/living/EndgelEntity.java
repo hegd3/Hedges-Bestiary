@@ -5,6 +5,7 @@ import com.hedge.hedges_bestiary.client.particle.EndgelScreamParticleOptions;
 import com.hedge.hedges_bestiary.entity.ai.control.FlyingMoveControl;
 import com.hedge.hedges_bestiary.entity.ai.goal.FlyingWanderGoal;
 import com.hedge.hedges_bestiary.entity.ai.goal.specific.EndgelAttackGoal;
+import com.hedge.hedges_bestiary.entity.ai.navigation.HBFlightNavigator;
 import com.hedge.hedges_bestiary.entity.ai.targeting.HBHurtByTargetGoal;
 import com.hedge.hedges_bestiary.entity.ai.targeting.TargetBelowGoal;
 import com.hedge.hedges_bestiary.entity.projectile.EndgelBlast;
@@ -99,7 +100,7 @@ public class EndgelEntity extends HBMonster {
 
     @Override
     protected PathNavigation createNavigation(Level pLevel) {
-        return new FlyingPathNavigation(this, pLevel);
+        return new HBFlightNavigator(this, pLevel);
     }
 
     @Override

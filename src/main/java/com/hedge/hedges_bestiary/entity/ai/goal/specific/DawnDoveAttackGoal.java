@@ -15,7 +15,7 @@ public class DawnDoveAttackGoal extends GenericMeleeGoal<DawnDoveEntity> {
     private boolean reachedDropPos;
     private int phaseTicks;
     public DawnDoveAttackGoal(DawnDoveEntity pMob) {
-        super(pMob, 1.2f);
+        super(pMob, 1.1f);
     }
 
     @Override
@@ -39,7 +39,7 @@ public class DawnDoveAttackGoal extends GenericMeleeGoal<DawnDoveEntity> {
                     this.phaseTicks = 0;
                 } else if (this.mob.getNavigation().isDone() || !this.reachedDropPos) {
                     Vec3 pos = this.findFlightPos(livingentity);
-                    this.mob.getNavigation().moveTo(pos.x, pos.y, pos.z, 1.3);
+                    this.mob.getNavigation().moveTo(pos.x, pos.y, pos.z, 1.1);
                     this.reachedDropPos = true;
                 } else if (this.phaseTicks > 20 && this.attackReach >= this.dist) {
                     this.randomFlying = false;
@@ -57,7 +57,7 @@ public class DawnDoveAttackGoal extends GenericMeleeGoal<DawnDoveEntity> {
     }
 
     private Vec3 findFlightPos(LivingEntity target) {
-        Vec3 heightAdjusted = target.position().add(mob.getRandom().nextInt(25 * 2) - 25, 10 + mob.getRandom().nextInt(6), mob.getRandom().nextInt(25 * 2) - 25);
+        Vec3 heightAdjusted = target.position().add(mob.getRandom().nextInt(50) - 25, 10 + mob.getRandom().nextInt(6), mob.getRandom().nextInt(50) - 25);
         BlockHitResult result = mob.level().clip(new ClipContext(mob.getEyePosition(), heightAdjusted, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, mob));
         if (result.getType() == HitResult.Type.MISS) {
             return heightAdjusted;
@@ -95,7 +95,7 @@ public class DawnDoveAttackGoal extends GenericMeleeGoal<DawnDoveEntity> {
             }
             if (!this.reachedDropPos) {
                 Vec3 pos = this.findFlightPos(this.mob).add(0, 10, 0);
-                this.mob.getNavigation().moveTo(pos.x, pos.y, pos.z, 1.2f);
+                this.mob.getNavigation().moveTo(pos.x, pos.y, pos.z, 1.1f);
                 this.reachedDropPos = true;
             } else if (this.mob.getNavigation().isDone() || phaseTicks > 400) {
                 this.mob.releaseGrab();

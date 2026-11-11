@@ -34,7 +34,7 @@ public class DawnDoveRiderLayer extends RiderLayer<DawnDoveEntity, DawnDoveModel
                 this.getParentModel().root().translateAndRotate(poseStack);
                 this.getParentModel().flycontrol.translateAndRotate(poseStack);
                 this.getParentModel().body.translateAndRotate(poseStack);
-                poseStack.translate(0, passenger.getBbHeight() / -1.66f, entity.getPassengers().indexOf(passenger) == 0 ? -1 : 0.25f);
+                poseStack.translate(0, passenger.getBbHeight() / -2.06f, entity.getPassengers().indexOf(passenger) == 0 ? -1 : 0.25f);
                 poseStack.mulPose(Axis.XN.rotationDegrees(180F));
                 poseStack.mulPose(Axis.YN.rotationDegrees(360F - bodyYaw));
 
@@ -54,6 +54,7 @@ public class DawnDoveRiderLayer extends RiderLayer<DawnDoveEntity, DawnDoveModel
             this.getParentModel().root().translateAndRotate(poseStack);
             this.getParentModel().flycontrol.translateAndRotate(poseStack);
             this.getParentModel().leftleg.translateAndRotate(poseStack);
+            this.getParentModel().leftfoot.translateAndRotate(poseStack);
             poseStack.translate(-0.3f, grabbed.getBbHeight() * 1.41f, entity.getBbWidth() / -6);
             poseStack.mulPose(Axis.XN.rotationDegrees(180F));
             //poseStack.mulPose(Axis.YN.rotationDegrees(360F - bodyYaw));

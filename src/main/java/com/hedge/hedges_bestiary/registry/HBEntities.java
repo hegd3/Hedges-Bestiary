@@ -75,7 +75,7 @@ public class HBEntities {
 
     public static final DeferredHolder<EntityType<?>, EntityType<DawnDoveEntity>> DAWN_DOVE =
             ENTITY_TYPES.register("dawn_dove", () -> EntityType.Builder.of(DawnDoveEntity::new, MobCategory.CREATURE)
-                    .sized(2.8f, 2.5f).setTrackingRange(11).fireImmune().build("dawn_dove"));
+                    .sized(2.8f, 2.8f).setTrackingRange(11).fireImmune().build("dawn_dove"));
 
     public static final DeferredHolder<EntityType<?>, EntityType<DragonFireBall>> DRAGON_FIREBALL =
             ENTITY_TYPES.register("dragon_fireball", () -> EntityType.Builder.of(DragonFireBall::new, MobCategory.MISC)

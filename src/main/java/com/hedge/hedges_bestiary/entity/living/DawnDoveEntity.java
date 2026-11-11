@@ -7,6 +7,7 @@ import com.hedge.hedges_bestiary.blocks.HBBlocks;
 import com.hedge.hedges_bestiary.entity.ai.control.FlyingMoveControl;
 import com.hedge.hedges_bestiary.entity.ai.goal.*;
 import com.hedge.hedges_bestiary.entity.ai.goal.specific.DawnDoveAttackGoal;
+import com.hedge.hedges_bestiary.entity.ai.navigation.HBFlightNavigator;
 import com.hedge.hedges_bestiary.entity.ai.navigation.HBPathNavigatorGround;
 import com.hedge.hedges_bestiary.entity.ai.targeting.HBHurtByTargetGoal;
 import com.hedge.hedges_bestiary.entity.ai.targeting.TargetMonstersGoal;
@@ -107,8 +108,8 @@ public class DawnDoveEntity extends TamableFlyer implements EggLayer, AttackStat
                 .add(Attributes.ATTACK_DAMAGE, 6.0D)
                 .add(Attributes.ATTACK_KNOCKBACK, 0.2D)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 0.6)
-                .add(Attributes.FOLLOW_RANGE, 60F)
-                .add(Attributes.MOVEMENT_SPEED, 0.15F);
+                .add(Attributes.FOLLOW_RANGE, 45F)
+                .add(Attributes.MOVEMENT_SPEED, 0.18F);
     }
 
     @Override
@@ -126,7 +127,7 @@ public class DawnDoveEntity extends TamableFlyer implements EggLayer, AttackStat
         this.goalSelector.addGoal(i++, new FlyerMoveToHomePosGoal(this, 1.0D, 32, 2d));
         this.goalSelector.addGoal(i++, new NapGoal(this, false));
         this.goalSelector.addGoal(i++, new RandomlySitGoal(this));
-        this.goalSelector.addGoal(i++, new SemiFlyerFlyingGoal<>(this, 1.0f, 45, 25, 60, 800));
+        this.goalSelector.addGoal(i++, new SemiFlyerFlyingGoal<>(this, 1.0f, 60, 25, 60, 800));
         this.goalSelector.addGoal(i++, new WaterAvoidingRandomStrollGoal(this, 1.0));
         this.goalSelector.addGoal(i++, new LookAtPlayerGoal(this, LivingEntity.class, 10));
         this.goalSelector.addGoal(i++, new RandomLookAroundGoal(this));
@@ -367,7 +368,7 @@ public class DawnDoveEntity extends TamableFlyer implements EggLayer, AttackStat
     @Override
     public void tick() {
         super.tick();
-        this.yBodyRot = Mth.approachDegrees(this.yBodyRotO, yBodyRot, 8);
+        this.yBodyRot = Mth.approachDegrees(this.yBodyRotO, yBodyRot, 10);
         if (this.getGrabbedEntityID() != -1 && this.grabbedEntity == null) {
             this.grabbedEntity = this.level().getEntity(this.getGrabbedEntityID());
         }
@@ -572,11 +573,9 @@ public class DawnDoveEntity extends TamableFlyer implements EggLayer, AttackStat
     @Override
     protected void switchNav(boolean flying) {
         if (flying) {
-            this.moveControl = new FlyingMoveControl(this, 45, 16, 1.6f);
-            this.lookControl = new SmoothSwimmingLookControl(this, 30);
-            this.navigation = new FlyingPathNavigation(this, this.level());
+            this.moveControl = new FlyingMoveControl(this, 45, 7, 1.4f);
+            this.navigation = new HBFlightNavigator(this, this.level());
         } else {
-            this.lookControl = new LookControl(this);
             this.moveControl = new MoveControl(this);
             this.navigation = new HBPathNavigatorGround(this, this.level());
         }

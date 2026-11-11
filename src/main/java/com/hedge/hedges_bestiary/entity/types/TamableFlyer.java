@@ -1,6 +1,7 @@
 package com.hedge.hedges_bestiary.entity.types;
 
 import com.hedge.hedges_bestiary.entity.ai.control.FlyingMoveControl;
+import com.hedge.hedges_bestiary.entity.ai.navigation.HBFlightNavigator;
 import com.hedge.hedges_bestiary.entity.ai.navigation.HBPathNavigatorGround;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
@@ -168,12 +169,9 @@ public abstract class TamableFlyer extends HBTamableAnimal implements SemiFlyer 
 
     protected void switchNav(boolean flying) {
         if (flying) {
-            //his.setDeltaMovement(this.getDeltaMovement().add(0, 0.15, 0));
             this.moveControl = new FlyingMoveControl(this, 45, 20, 1.1f);
-            this.lookControl = new SmoothSwimmingLookControl(this, 30);
-            this.navigation = new FlyingPathNavigation(this, this.level());
+            this.navigation = new HBFlightNavigator(this, this.level());
         } else {
-            this.lookControl = new LookControl(this);
             this.moveControl = new MoveControl(this);
             this.navigation = new HBPathNavigatorGround(this, this.level());
         }

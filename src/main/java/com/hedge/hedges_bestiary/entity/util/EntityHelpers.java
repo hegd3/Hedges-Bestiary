@@ -72,7 +72,7 @@ public class EntityHelpers {
     public static Vec3 getRandomSemiaquaticPos(PathfinderMob mob, int radius, int verticalDistance) {
         Level level = mob.level();
         RandomSource random = mob.getRandom();
-        Vec3 candidate = mob.position().add(radius * random.nextFloat() - radius * random.nextFloat(), 0, radius * random.nextFloat() - radius * random.nextFloat());
+        Vec3 candidate = mob.position().add(random.nextInt(radius * 2) - radius, 0, random.nextInt(radius * 2) - radius);
         BlockPos pos = WorldHelpers.fromVec3(candidate);
         for (int i = 0; i < verticalDistance; i++) {
             if (level.getFluidState(pos.above()).is(FluidTags.WATER)) {
@@ -90,7 +90,7 @@ public class EntityHelpers {
     public static Vec3 getRandomSwimPos(PathfinderMob mob, int radius, int verticalDistance, boolean preferSurface) {
         Level level = mob.level();
         RandomSource random = mob.getRandom();
-        Vec3 candidate = mob.position().add(radius * random.nextFloat() - radius * random.nextFloat(), 0, radius * random.nextFloat() - radius * random.nextFloat());
+        Vec3 candidate = mob.position().add(random.nextInt(radius * 2) - radius, 0, random.nextInt(radius * 2) - radius);
         BlockPos pos = WorldHelpers.fromVec3(candidate);
         if (preferSurface) {
             for (int i = 0; i < verticalDistance; i++) {
