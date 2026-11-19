@@ -109,6 +109,9 @@ public class HBEntities {
             ENTITY_TYPES.register("nib_nib", () -> EntityType.Builder.of(NibNibEntity::new, MobCategory.WATER_CREATURE)
                     .sized(0.8f, 0.8f).build("nib_nib"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<GrumbleGullEntity>> GRUMBLE_GULL =
+            ENTITY_TYPES.register("grumble_gull", () -> EntityType.Builder.of(GrumbleGullEntity::new, MobCategory.CREATURE)
+                    .sized(2.5f, 2.5f).setTrackingRange(11).build("grumble_gull"));
 
     public static void register(IEventBus eventbus) {
         ENTITY_TYPES.register(eventbus);

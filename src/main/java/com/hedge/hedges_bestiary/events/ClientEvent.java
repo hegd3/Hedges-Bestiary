@@ -47,6 +47,7 @@ public class ClientEvent {
         event.registerLayerDefinition(EntityLayers.ZIPPERMOUTH_LAYER, ZippermouthModel::createBodyLayer);
         event.registerLayerDefinition(EntityLayers.ZIPPERLING_LAYER, ZipperlingModel::createBodyLayer);
         event.registerLayerDefinition(EntityLayers.NIB_NIB_LAYER, NibNibModel::createBodyLayer);
+        event.registerLayerDefinition(EntityLayers.GRUMBLE_GULL_LAYER, GrumbleGullModel::createBodyLayer);
 
     }
 
@@ -75,6 +76,7 @@ public class ClientEvent {
         EntityRenderers.register(HBEntities.ZIPPERMOUTH.get(), ZippermouthRenderer::new);
         EntityRenderers.register(HBEntities.ZIPPERLING.get(), ZipperlingRenderer::new);
         EntityRenderers.register(HBEntities.NIB_NIB.get(), NibNibRenderer::new);
+        EntityRenderers.register(HBEntities.GRUMBLE_GULL.get(), GrumbleGullRenderer::new);
 
         // MenuScreens.register();
     }

@@ -1,6 +1,7 @@
 package com.hedge.hedges_bestiary.entity.ai.goal;
 
 import com.hedge.hedges_bestiary.entity.types.SemiFlyer;
+import com.hedge.hedges_bestiary.entity.util.EntityHelpers;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.PathfinderMob;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -40,6 +41,9 @@ public class SemiFlyerFlyingGoal<E extends PathfinderMob & SemiFlyer> extends Go
             return false;
         }
         if (!mob.isFlying() && mob.getRandom().nextInt(interval) != 0) {
+            return false;
+        }
+        if (mob.isInWater() && !EntityHelpers.closeToSurface(mob, 1)) {
             return false;
         }
         this.pos = this.findFlightPos();
@@ -89,6 +93,10 @@ public class SemiFlyerFlyingGoal<E extends PathfinderMob & SemiFlyer> extends Go
         if (this.isLanding) {
             return !this.mob.getNavigation().isDone() && !this.mob.onGround();
         } else {
+            if (this.flyTicks > 8 && this.mob.isInFluidType()) {
+                this.mob.setFlying(false);
+                return false;
+            }
             return this.mob.isFlying() && !this.mob.getNavigation().isDone();
         }
     }
