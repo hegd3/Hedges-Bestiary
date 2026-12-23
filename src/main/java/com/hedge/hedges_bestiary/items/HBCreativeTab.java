@@ -75,6 +75,7 @@ public class HBCreativeTab {
                         output.accept(HBItems.ZIPPERLING_SPAWN_EGG.get());
                         output.accept(HBItems.NIB_NIB_SPAWN_EGG.get());
                         output.accept(HBItems.GRUMBLE_GULL_SPAWN_EGG.get());
+                        output.accept(HBItems.FORMIBOS_SPAWN_EGG.get());
 
 
                     }).build());

@@ -25,6 +25,7 @@ public class EntityLayers {
     public static final ModelLayerLocation ZIPPERLING_LAYER = main("zipperling");
     public static final ModelLayerLocation NIB_NIB_LAYER = main("nib_nib_layer");
     public static final ModelLayerLocation GRUMBLE_GULL_LAYER = main("grumble_gull_layer");
+    public static final ModelLayerLocation FORMIBOS_LAYER = main("formibos_layer");
 
     public static final ModelLayerLocation GENERIC_PROJECTILE_LAYER = main("generic_projectile");
 

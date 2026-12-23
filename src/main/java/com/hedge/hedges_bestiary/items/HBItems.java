@@ -121,6 +121,8 @@ public class HBItems {
 
     public static final DeferredHolder<Item, Item> GRUMBLE_GULL_SPAWN_EGG = createEgg("grumble_gull", HBEntities.GRUMBLE_GULL, 0x4f5460, 0xa9ae4e);
 
+    public static final DeferredHolder<Item, Item> FORMIBOS_SPAWN_EGG = createEgg("formibos", HBEntities.FORMIBOS, 0x773737, 0xa59b4f);
+
     public static void register(IEventBus eventBus) {
         ITEMS.register(eventBus);
     }

@@ -6,6 +6,8 @@ import com.hedge.hedges_bestiary.entity.ai.goal.*;
 import com.hedge.hedges_bestiary.entity.ai.navigation.HBAmphibiousPathNavigator;
 import com.hedge.hedges_bestiary.entity.ai.navigation.HBFlightNavigator;
 import com.hedge.hedges_bestiary.entity.ai.targeting.HBHurtByTargetGoal;
+import com.hedge.hedges_bestiary.entity.ai.targeting.TargetMonstersGoal;
+import com.hedge.hedges_bestiary.entity.ai.targeting.TargetPlayersGoal;
 import com.hedge.hedges_bestiary.entity.ai.targeting.TargetWhenAwakeGoal;
 import com.hedge.hedges_bestiary.entity.types.AttackStateMob;
 import com.hedge.hedges_bestiary.entity.types.EggLayer;
@@ -19,6 +21,8 @@ import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.*;
+import net.minecraft.world.entity.ai.goal.target.OwnerHurtByTargetGoal;
+import net.minecraft.world.entity.ai.goal.target.OwnerHurtTargetGoal;
 import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.entity.player.Player;
@@ -85,8 +89,12 @@ public class GrumbleGullEntity extends TamableFlyer implements EggLayer, AttackS
         this.goalSelector.addGoal(i++, new RandomLookAroundGoal(this));
         this.goalSelector.addGoal(i, new DancingGoal(this));
 
-        this.targetSelector.addGoal(0, new HBHurtByTargetGoal(this));
-        this.targetSelector.addGoal(1, new TargetWhenAwakeGoal<>(this, Player.class, null));
+        this.targetSelector.addGoal(0, new OwnerHurtTargetGoal(this));
+        this.targetSelector.addGoal(1, new HBHurtByTargetGoal(this, true, TamableAnimal.class));
+        this.targetSelector.addGoal(2, new OwnerHurtByTargetGoal(this));
+        this.targetSelector.addGoal(3, new TargetPlayersGoal(this));
+        this.targetSelector.addGoal(4, new TargetMonstersGoal(this));
+        this.targetSelector.addGoal(5, new TargetWhenAwakeGoal<>(this, Player.class, null));
     }
 
     @Override
@@ -171,7 +179,7 @@ public class GrumbleGullEntity extends TamableFlyer implements EggLayer, AttackS
 
     @Override
     protected boolean canOwnerMount(Player player) {
-        return false;
+        return !this.isBaby();
     }
 
     @Override

@@ -647,7 +647,7 @@ public class DawnDoveEntity extends TamableFlyer implements EggLayer, AttackStat
 
     @Override
     public double getAttackReachSqr(LivingEntity entity) {
-        return this.getBbWidth() * 2 * this.getBbWidth() * 2 + entity.getBbWidth();
+        return this.getBbWidth() * 3.5 * this.getBbWidth() + entity.getBbWidth();
     }
 
     @Override
