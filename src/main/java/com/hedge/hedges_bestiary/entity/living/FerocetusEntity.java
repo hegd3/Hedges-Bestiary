@@ -2,6 +2,7 @@ package com.hedge.hedges_bestiary.entity.living;
 
 import com.hedge.hedges_bestiary.HedgesBestiary;
 import com.hedge.hedges_bestiary.client.HBSounds;
+import com.hedge.hedges_bestiary.client.particle.ShockWaveParticleOptions;
 import com.hedge.hedges_bestiary.config.HBConfig;
 import com.hedge.hedges_bestiary.entity.ai.control.SwimmingMoveControl;
 import com.hedge.hedges_bestiary.entity.ai.goal.*;
@@ -407,6 +408,7 @@ public class FerocetusEntity extends HBTamableAnimal implements AttackStateMob, 
                                     EntityHelpers.knockUp(entity, 0.7);
                                 }
                             }
+                            this.level().broadcastEntityEvent(this, (byte)49);
                             this.jumpCD = 200;
                             this.resetAnimState();
                         } else if (this.onGround() || (this.animTicks >= 60 && this.isInFluidType())) {
@@ -801,6 +803,16 @@ public class FerocetusEntity extends HBTamableAnimal implements AttackStateMob, 
             this.setAnimState(6);
         }
 
+    }
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == 49) {
+            this.level().addParticle(new ShockWaveParticleOptions(-this.getYRot(), 4.5f, 0xC9EFFF),
+                    true, this.getX(), this.getY() - this.getBbHeight(), this.getZ(), 0.0D, 0.0D, 0.0D);
+        } else {
+            super.handleEntityEvent(id);
+        }
     }
 
     @Override

@@ -225,7 +225,7 @@ public class ZippermouthEntity extends HBTamableAnimal implements AttackStateMob
             this.multiBiteCD--;
         }
         if (this.suckCD > 0) this.suckCD--;
-        this.segmentHelper.tick((this.yBodyRotO - this.yBodyRot) * 0.5F, (this.prevPitch - this.pitch));
+        this.segmentHelper.tick((this.yBodyRotO - this.yBodyRot) * 0.5F, (this.prevPitch - this.pitch), (float)this.getDeltaMovement().horizontalDistance());
         this.tickMultiPart();
         if (this.getAnimState() > 0) {
             if (!this.isAlive()) {

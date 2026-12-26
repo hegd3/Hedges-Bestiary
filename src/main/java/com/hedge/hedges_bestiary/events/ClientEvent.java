@@ -49,6 +49,7 @@ public class ClientEvent {
         event.registerLayerDefinition(EntityLayers.NIB_NIB_LAYER, NibNibModel::createBodyLayer);
         event.registerLayerDefinition(EntityLayers.GRUMBLE_GULL_LAYER, GrumbleGullModel::createBodyLayer);
         event.registerLayerDefinition(EntityLayers.FORMIBOS_LAYER, FormibosModel::createBodyLayer);
+        event.registerLayerDefinition(EntityLayers.SNOKO_LAYER, SnokoModel::createBodyLayer);
 
     }
 
@@ -79,7 +80,7 @@ public class ClientEvent {
         EntityRenderers.register(HBEntities.NIB_NIB.get(), NibNibRenderer::new);
         EntityRenderers.register(HBEntities.GRUMBLE_GULL.get(), GrumbleGullRenderer::new);
         EntityRenderers.register(HBEntities.FORMIBOS.get(), FormibosRenderer::new);
-
+        EntityRenderers.register(HBEntities.SNOKO.get(), SnokoRenderer::new);
         // MenuScreens.register();
     }
 
@@ -112,6 +113,9 @@ public class ClientEvent {
 
         event.registerSpriteSet(HBParticles.WATER_EXPLODE.get(), DynamicExplosionParticle.EndgelExplodeProvider::new);
         event.registerSpriteSet(HBParticles.WATER_SUCK.get(), ProjectileTrailParticle.MurkChargeShotProvider::new);
+        event.registerSpriteSet(HBParticles.IMPACT_SPARK.get(), DynamicExplosionParticle.ImpactSparkProvider::new);
+        event.registerSpriteSet(HBParticles.BIG_IMPACT_SPARK.get(), DynamicExplosionParticle.BigImpactSparkProvider::new);
+        event.registerSpriteSet(HBParticles.SHOCKWAVE.get(), ShockWaveParticle.Provider::new);
 
     }
 

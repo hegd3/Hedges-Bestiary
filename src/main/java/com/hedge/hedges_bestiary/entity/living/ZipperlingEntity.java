@@ -96,7 +96,7 @@ public class ZipperlingEntity extends HBTamableAnimal implements AttackStateMob 
         if (this.level().isClientSide) {
             this.tickPitch();
             this.setUpAnimStates();
-            this.segmentHelper.tick((this.yBodyRotO - this.yBodyRot) * 0.5F, this.prevPitch - this.pitch);
+            this.segmentHelper.tick((this.yBodyRotO - this.yBodyRot) * 0.5F, this.prevPitch - this.pitch, (float)this.getDeltaMovement().horizontalDistance());
         } else {
             if (this.tickCount % 200 == 0 && this.getTarget() == null) {
                 this.heal(5);

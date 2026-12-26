@@ -20,7 +20,7 @@ public class FluidPathNavigation extends WaterBoundPathNavigation {
     protected void followThePath() {
         Path path = Objects.requireNonNull(this.path);
         Vec3 entityPos = this.getTempMobPos();
-        this.maxDistanceToWaypoint = this.mob.getBbWidth() * 0.75F;
+        this.maxDistanceToWaypoint = this.mob.getBbWidth() * 1.5F;
         BlockPos next = path.getNextNodePos();
         double x = clampCoord(this.mob.getX(), next.getX()),
                 z = clampCoord(this.mob.getZ(), next.getZ());

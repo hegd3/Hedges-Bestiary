@@ -46,6 +46,7 @@ public class ServerEvent {
         event.put(HBEntities.NIB_NIB.get(), NibNibEntity.bakeAttributes().build());
         event.put(HBEntities.GRUMBLE_GULL.get(), GrumbleGullEntity.bakeAttributes().build());
         event.put(HBEntities.FORMIBOS.get(), FormibosEntity.bakeAttributes().build());
+        event.put(HBEntities.SNOKO.get(), SnokoEntity.bakeAttributes().build());
 
     }
 

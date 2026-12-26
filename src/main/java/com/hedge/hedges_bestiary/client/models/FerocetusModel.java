@@ -41,15 +41,15 @@ public class FerocetusModel extends HBModel<FerocetusEntity> {
 
 		PartDefinition root = partdefinition.addOrReplaceChild("root", CubeListBuilder.create(), PartPose.offset(0.0F, 8.0F, 0.0F));
 
-		PartDefinition swimcontrol = root.addOrReplaceChild("swimcontrol", CubeListBuilder.create().texOffs(0, 0).addBox(-15.5F, -18.0F, -15.0F, 31.0F, 34.0F, 42.0F, new CubeDeformation(0.0F))
+		PartDefinition swimcontrol = root.addOrReplaceChild("swimcontrol", CubeListBuilder.create().texOffs(1, 1).addBox(-15.5F, -18.0F, -14.0F, 31.0F, 34.0F, 41.0F, new CubeDeformation(0.0F))
 				.texOffs(195, 155).addBox(5.5F, -22.0F, -14.0F, 10.0F, 4.0F, 10.0F, new CubeDeformation(0.0F))
 				.texOffs(195, 155).mirror().addBox(-15.5F, -22.0F, -14.0F, 10.0F, 4.0F, 10.0F, new CubeDeformation(0.0F)).mirror(false)
-				.texOffs(0, 76).addBox(-15.5F, -18.0F, -38.0F, 31.0F, 26.0F, 23.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+				.texOffs(109, 188).addBox(-15.5F, -18.0F, -40.0F, 31.0F, 26.0F, 26.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
-		PartDefinition jaw = swimcontrol.addOrReplaceChild("jaw", CubeListBuilder.create().texOffs(108, 105).addBox(-15.5F, 0.0F, -23.0F, 31.0F, 8.0F, 23.0F, new CubeDeformation(0.01F))
+		PartDefinition jaw = swimcontrol.addOrReplaceChild("jaw", CubeListBuilder.create().texOffs(1, 99).addBox(-15.5F, 0.0F, -26.0F, 31.0F, 8.0F, 26.0F, new CubeDeformation(0.01F))
 				.texOffs(146, 29).addBox(15.52F, -3.0F, -23.0F, 0.0F, 3.0F, 22.0F, new CubeDeformation(0.01F))
 				.texOffs(146, 29).mirror().addBox(-15.52F, -3.0F, -23.0F, 0.0F, 3.0F, 22.0F, new CubeDeformation(0.01F)).mirror(false)
-				.texOffs(146, 54).addBox(-15.5F, -3.0F, -23.0F, 31.0F, 3.0F, 0.0F, new CubeDeformation(0.01F)), PartPose.offset(0.0F, 8.0F, -15.0F));
+				.texOffs(146, 54).addBox(-15.5F, -3.0F, -26.0F, 31.0F, 3.0F, 0.0F, new CubeDeformation(0.01F)), PartPose.offset(0.0F, 8.0F, -14.0F));
 
 		PartDefinition leftfin = swimcontrol.addOrReplaceChild("leftfin", CubeListBuilder.create().texOffs(76, 136).addBox(0.0F, -1.5F, -11.0F, 20.0F, 3.0F, 20.0F, new CubeDeformation(0.01F)), PartPose.offset(15.5F, 14.5F, 2.0F));
 

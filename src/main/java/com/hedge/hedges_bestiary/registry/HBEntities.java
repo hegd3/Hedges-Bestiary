@@ -117,6 +117,10 @@ public class HBEntities {
             ENTITY_TYPES.register("formibos", () -> EntityType.Builder.of(FormibosEntity::new, MobCategory.CREATURE)
                     .sized(2.45f, 2.94f).setTrackingRange(9).build("formibos"));
 
+    public static final DeferredHolder<EntityType<?>, EntityType<SnokoEntity>> SNOKO =
+            ENTITY_TYPES.register("snoko", () -> EntityType.Builder.of(SnokoEntity::new, MobCategory.CREATURE)
+                    .sized(2.25f, 1.32f).setTrackingRange(9).build("snoko"));
+
     public static void register(IEventBus eventbus) {
         ENTITY_TYPES.register(eventbus);
     }

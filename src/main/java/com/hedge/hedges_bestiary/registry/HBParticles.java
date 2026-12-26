@@ -1,10 +1,7 @@
 package com.hedge.hedges_bestiary.registry;
 
 import com.hedge.hedges_bestiary.HedgesBestiary;
-import com.hedge.hedges_bestiary.client.particle.EndgelScreamParticleOptions;
-import com.hedge.hedges_bestiary.client.particle.SmokeParticle;
-import com.hedge.hedges_bestiary.client.particle.SmokeParticleOptions;
-import com.hedge.hedges_bestiary.client.particle.VolatileExplosionParticleOptions;
+import com.hedge.hedges_bestiary.client.particle.*;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.particles.ParticleOptions;
@@ -45,6 +42,10 @@ public class HBParticles {
     public static final Supplier<SimpleParticleType> WATER_EXPLODE = DEF_REG.register("water_explode", ()-> new SimpleParticleType(false));
     public static final Supplier<SimpleParticleType> WATER_SUCK = DEF_REG.register("water_suck", ()-> new SimpleParticleType(false));
 
+    public static final Supplier<SimpleParticleType> IMPACT_SPARK = DEF_REG.register("impact_spark", ()-> new SimpleParticleType(false));
+    public static final Supplier<SimpleParticleType> BIG_IMPACT_SPARK = DEF_REG.register("big_impact_spark", ()-> new SimpleParticleType(false));
+
+
     public static final Supplier<ParticleType<VolatileExplosionParticleOptions>> VOLATILE_EXPLODE = DEF_REG.register("volatile_explode", ()-> new ParticleType<>(true) {
 
         @Override
@@ -81,6 +82,19 @@ public class HBParticles {
         @Override
         public StreamCodec<? super RegistryFriendlyByteBuf, EndgelScreamParticleOptions> streamCodec() {
             return EndgelScreamParticleOptions.STREAM_CODEC;
+        }
+
+    });
+
+    public static final Supplier<ParticleType<ShockWaveParticleOptions>> SHOCKWAVE = DEF_REG.register("shockwave", ()-> new ParticleType<>(true) {
+        @Override
+        public MapCodec<ShockWaveParticleOptions> codec() {
+            return ShockWaveParticleOptions.CODEC;
+        }
+
+        @Override
+        public StreamCodec<? super RegistryFriendlyByteBuf, ShockWaveParticleOptions> streamCodec() {
+            return ShockWaveParticleOptions.STREAM_CODEC;
         }
 
     });

@@ -12,11 +12,6 @@ public class BurodonAttackGoal extends GenericMeleeGoal<BurodonEntity> {
     }
 
     @Override
-    public boolean canUse() {
-        return super.canUse();
-    }
-
-    @Override
     public void tick() {
         LivingEntity livingentity = this.mob.getTarget();
         int animState = this.mob.getAnimState();

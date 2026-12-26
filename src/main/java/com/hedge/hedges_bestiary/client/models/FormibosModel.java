@@ -5,7 +5,6 @@ package com.hedge.hedges_bestiary.client.models;// Made with Blockbench 5.2.4
 
 import com.hedge.hedges_bestiary.client.EntityLayers;
 import com.hedge.hedges_bestiary.client.animations.FormibosAnimation;
-import com.hedge.hedges_bestiary.client.models.HBModel;
 import com.hedge.hedges_bestiary.entity.living.FormibosEntity;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -124,10 +123,19 @@ public class FormibosModel extends HBModel<FormibosEntity> {
 		headPitch = Mth.clamp(headPitch, -8.0F, 8.0F) * ((float) Math.PI / 180F);
 		this.animateSmooth(entity.idleAnimationState, FormibosAnimation.IDLE, ageInTicks, partialTicks, 0.5f);
 		this.animateSmooth(entity.sitAnimationState, FormibosAnimation.SIT, ageInTicks, partialTicks, 1f);
-		this.animateWalk(FormibosAnimation.WALK, limbSwing, limbSwingAmount, 1.3f, 2.5f);
+		if (entity.getAnimState() != 7) {
+			this.animateWalk(FormibosAnimation.WALK, limbSwing, limbSwingAmount, 1.5f, 2.5f);
+		}
 
 		this.animate(entity.biteAnimationState, FormibosAnimation.BITE, ageInTicks);
 		this.animate(entity.headButtAnimationState, FormibosAnimation.HEADBUTT, ageInTicks);
+		this.animate(entity.goadAnimationState, FormibosAnimation.GOAD, ageInTicks);
+		this.animateSmooth(entity.guardAnimationState, FormibosAnimation.GUARD, ageInTicks, partialTicks, 1f);
+
+		this.animate(entity.enrageAnimationState, FormibosAnimation.ENRAGE, ageInTicks);
+		this.animateSmooth(entity.chargeStartupAnimationState, FormibosAnimation.CHARGE_STARTUP, ageInTicks, partialTicks, 1f);
+		this.animateSmooth(entity.chargeAnimationState, FormibosAnimation.CHARGE, ageInTicks, partialTicks, 1f + limbSwingAmount / 2);
+
 		this.head.yRot += netHeadYaw;
 		this.head.xRot += headPitch;
 	}

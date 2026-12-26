@@ -111,4 +111,28 @@ public class DynamicExplosionParticle extends TextureSheetParticle {
             return new DynamicExplosionParticle(pLevel, pX, pY, pZ, this.sprites, 6, 6f);
         }
     }
+
+    @OnlyIn(Dist.CLIENT)
+    public static class ImpactSparkProvider implements ParticleProvider<SimpleParticleType> {
+        private final SpriteSet sprites;
+
+        public ImpactSparkProvider(SpriteSet pSprites) {
+            this.sprites = pSprites;
+        }
+        public Particle createParticle(SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed) {
+            return new DynamicExplosionParticle(pLevel, pX, pY, pZ, this.sprites, 8, 0.8f);
+        }
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    public static class BigImpactSparkProvider implements ParticleProvider<SimpleParticleType> {
+        private final SpriteSet sprites;
+
+        public BigImpactSparkProvider(SpriteSet pSprites) {
+            this.sprites = pSprites;
+        }
+        public Particle createParticle(SimpleParticleType pType, ClientLevel pLevel, double pX, double pY, double pZ, double pXSpeed, double pYSpeed, double pZSpeed) {
+            return new DynamicExplosionParticle(pLevel, pX, pY, pZ, this.sprites, 9, 1.6f);
+        }
+    }
 }

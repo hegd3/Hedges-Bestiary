@@ -61,11 +61,11 @@ public class BurodonModel extends HBModel<BurodonEntity> {
 
 		PartDefinition bodyandfrontlegs = root.addOrReplaceChild("bodyandfrontlegs", CubeListBuilder.create(), PartPose.offset(0.0F, -11.0F, 4.0F));
 
-		PartDefinition leftleg = bodyandfrontlegs.addOrReplaceChild("leftleg", CubeListBuilder.create().texOffs(86, 56).addBox(-3.0F, 0.0F, -3.5F, 6.0F, 10.0F, 7.0F, new CubeDeformation(0.01F)), PartPose.offset(3.5F, 1.0F, -10.5F));
+		PartDefinition leftleg = bodyandfrontlegs.addOrReplaceChild("leftleg", CubeListBuilder.create().texOffs(86, 56).addBox(-3.0F, -3.0F, -3.5F, 6.0F, 13.0F, 7.0F, new CubeDeformation(0.01F)), PartPose.offset(3.5F, 1.0F, -10.5F));
 
-		PartDefinition rightleg = bodyandfrontlegs.addOrReplaceChild("rightleg", CubeListBuilder.create().texOffs(86, 56).mirror().addBox(-3.0F, 0.0F, -3.5F, 6.0F, 10.0F, 7.0F, new CubeDeformation(0.01F)).mirror(false), PartPose.offset(-3.5F, 1.0F, -10.5F));
+		PartDefinition rightleg = bodyandfrontlegs.addOrReplaceChild("rightleg", CubeListBuilder.create().texOffs(86, 56).mirror().addBox(-3.0F, -3.0F, -3.5F, 6.0F, 13.0F, 7.0F, new CubeDeformation(0.01F)).mirror(false), PartPose.offset(-3.5F, 1.0F, -10.5F));
 
-		PartDefinition bodyheadtail = bodyandfrontlegs.addOrReplaceChild("bodyheadtail", CubeListBuilder.create(), PartPose.offset(0.0F, 1.0F, -4.0F));
+		PartDefinition bodyheadtail = bodyandfrontlegs.addOrReplaceChild("bodyheadtail", CubeListBuilder.create(), PartPose.offset(0.0F, -2.0F, -4.0F));
 
 		PartDefinition body = bodyheadtail.addOrReplaceChild("body", CubeListBuilder.create().texOffs(0, 0).addBox(-7.5F, -19.0F, -12.0F, 15.0F, 19.0F, 23.0F, new CubeDeformation(0.0F))
 				.texOffs(48, 88).addBox(0.0F, -25.0F, 0.0F, 0.0F, 6.0F, 9.0F, new CubeDeformation(0.0F))
@@ -80,11 +80,11 @@ public class BurodonModel extends HBModel<BurodonEntity> {
 		PartDefinition headrot = neck.addOrReplaceChild("headrot", CubeListBuilder.create(), PartPose.offset(0.0F, -1.0F, -2.0F));
 
 		PartDefinition head = headrot.addOrReplaceChild("head", CubeListBuilder.create().texOffs(88, 96).addBox(0.0F, 6.5F, -9.0F, 0.0F, 4.0F, 7.0F, new CubeDeformation(0.0F))
-				.texOffs(0, 102).addBox(0.0F, -7.5F, -14.0F, 0.0F, 4.0F, 6.0F, new CubeDeformation(0.0F))
+				.texOffs(0, 102).addBox(0.0F, -8.5F, -14.0F, 0.0F, 4.0F, 6.0F, new CubeDeformation(0.0F))
 				.texOffs(48, 68).addBox(-5.5F, -5.5F, -8.0F, 11.0F, 12.0F, 8.0F, new CubeDeformation(0.0F))
 				.texOffs(66, 101).addBox(5.5F, 1.5F, -6.0F, 4.0F, 3.0F, 4.0F, new CubeDeformation(0.0F))
 				.texOffs(66, 101).mirror().addBox(-9.5F, 1.5F, -6.0F, 4.0F, 3.0F, 4.0F, new CubeDeformation(0.0F)).mirror(false)
-				.texOffs(76, 0).addBox(-3.5F, -3.5F, -18.0F, 7.0F, 5.0F, 10.0F, new CubeDeformation(0.01F))
+				.texOffs(76, 0).addBox(-3.5F, -4.5F, -18.0F, 7.0F, 6.0F, 10.0F, new CubeDeformation(0.01F))
 				.texOffs(34, 110).addBox(-3.5F, 1.5F, -18.0F, 7.0F, 2.0F, 10.0F, new CubeDeformation(0.01F)), PartPose.offset(0.0F, 0.0F, 0.0F));
 
 		PartDefinition ear = head.addOrReplaceChild("ear", CubeListBuilder.create().texOffs(75, 55).addBox(1.06F, -4.0F, -1.0F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
@@ -104,9 +104,9 @@ public class BurodonModel extends HBModel<BurodonEntity> {
 		PartDefinition tail2 = tail.addOrReplaceChild("tail2", CubeListBuilder.create().texOffs(76, 16).addBox(-3.5F, -3.5F, 0.0F, 7.0F, 7.0F, 9.0F, new CubeDeformation(0.01F))
 				.texOffs(112, 25).addBox(-3.5F, -3.5F, 4.0F, 7.0F, 7.0F, 0.0F, new CubeDeformation(0.01F)), PartPose.offset(0.0F, 0.0F, 6.0F));
 
-		PartDefinition rightleg2 = root.addOrReplaceChild("rightleg2", CubeListBuilder.create().texOffs(86, 56).mirror().addBox(-3.0F, 0.0F, -3.5F, 6.0F, 10.0F, 7.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(-3.5F, -10.0F, 5.5F));
+		PartDefinition rightleg2 = root.addOrReplaceChild("rightleg2", CubeListBuilder.create().texOffs(86, 56).mirror().addBox(-3.0F, -3.0F, -3.5F, 6.0F, 13.0F, 7.0F, new CubeDeformation(0.0F)).mirror(false), PartPose.offset(-3.5F, -10.0F, 5.5F));
 
-		PartDefinition leftleg2 = root.addOrReplaceChild("leftleg2", CubeListBuilder.create().texOffs(86, 56).addBox(-3.0F, 0.0F, -3.5F, 6.0F, 10.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offset(3.5F, -10.0F, 5.5F));
+		PartDefinition leftleg2 = root.addOrReplaceChild("leftleg2", CubeListBuilder.create().texOffs(86, 56).addBox(-3.0F, -3.0F, -3.5F, 6.0F, 13.0F, 7.0F, new CubeDeformation(0.0F)), PartPose.offset(3.5F, -10.0F, 5.5F));
 
 		return LayerDefinition.create(meshdefinition, 128, 128);
 	}
